@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Inter', system-ui, sans-serif;
+  --color-ink: #172b20;
+  --color-muted: #52635a;
+  --color-botanical: #718078;
+  --color-tea: #1f5a40;
+  --color-line: #dce8df;
+  --color-forest: #123d2b;
+  --color-sage: #dce8df;
+  --color-canvas: #f5f8f5;
+  --radius-panel: 20px;
+  --shadow-panel: 0 2px 4px #123d2b04, 0 8px 24px #123d2b08;
+  --animate-sheet: sheet 300ms cubic-bezier(.2,.7,.2,1) both;
+  --animate-fill: fill 650ms cubic-bezier(.2,.7,.2,1) both;
+  --animate-veil: veil 240ms ease-out both;
+}
+
+@keyframes sheet {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fill {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+@keyframes veil {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-sm leading-[1.5] font-normal text-ink;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

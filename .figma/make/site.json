@@ -1,0 +1,10 @@
+{
+  "description": "Explore and interact with the provided content through a web experience designed to make its information easier to access and use.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
